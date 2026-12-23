@@ -1,10 +1,14 @@
 
 import random
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
 import torch
 
+from htl.utils import paths
 from htl.utils.constants import (
     CLASS_NAMES,
     CLASS_TO_IDX,
@@ -95,3 +99,38 @@ def test_environment_capture():
     assert "pytorch" in environment["versions"]
     assert "gpu_name" in environment
     assert "vcpu_count" in environment
+
+
+@pytest.mark.parametrize(
+    ("platform_stat", "facts", "expected"),
+    [
+        (SimpleNamespace(), SimpleNamespace(), False),
+        (SimpleNamespace(), SimpleNamespace(st_reparse_tag=0xA0000003), False),
+        (SimpleNamespace(IO_REPARSE_TAG_MOUNT_POINT=0xA0000003), SimpleNamespace(), False),
+        (SimpleNamespace(IO_REPARSE_TAG_MOUNT_POINT=0xA0000003),
+         SimpleNamespace(st_reparse_tag=0xA0000003), True),
+        (SimpleNamespace(IO_REPARSE_TAG_MOUNT_POINT=0xA0000003),
+         SimpleNamespace(st_reparse_tag=0x8000001B), False),
+    ],
+    ids=["linux", "missing-constant", "missing-path-tag", "windows-junction", "other-reparse-tag"],
+)
+def test_is_link_reparse_tags(monkeypatch, platform_stat, facts, expected):
+    monkeypatch.setattr(paths, "stat", platform_stat)
+    path = Mock(spec=Path)
+    path.is_symlink.return_value = False
+    path.lstat.return_value = facts
+
+    assert paths.is_link(path) is expected
+
+
+def test_is_link_preserves_symlink_detection(monkeypatch):
+    monkeypatch.setattr(paths, "stat", SimpleNamespace())
+    path = Mock(spec=Path)
+    path.is_symlink.return_value = True
+
+    assert paths.is_link(path)
+    path.lstat.assert_not_called()
+
+
+def test_is_link_rejects_missing_path(tmp_path):
+    assert not paths.is_link(tmp_path / "missing")
