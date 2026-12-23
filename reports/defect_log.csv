@@ -1,0 +1,20 @@
+id,date,test_source,severity,affected_runs,action,status
+M1-U2,2026-12-21,Phase 1 benchmark T-15,Major,all,CPU loader 271.30 img/s against 511.08 required. Retained provisionally with no waiver.,open
+M1-CACHE,2026-12-21,Phase 1 T-15 and T-16,Major,all,Record cache transfer timing and full-array rebuild determinism in an authorized real-data session.,open
+M1-AUDIT,2026-12-21,Phase 1 T-19,Major,all,Report completed distance-2 candidate review and remaining candidate distances. Approve disposition before declaring M1.,open
+M0-LICENCE,2026-12-21,TRD Appendix A,Major,all,Dataset licence and provenance qualification remain pending owner verification.,open
+G1-A03,2026-12-21,Preflight and provenance tests,Major,none,Implemented active artifact verification and session invalidation. Actual production preflight awaits authorization.,resolved
+G1-A04,2026-12-21,T-17.1 and T-17.2,Major,none,Enforced golden-layer parity and effective runtime checks. Production execution stays gated.,resolved
+G1-A05,2026-12-21,T-09.6 and T-10.1 through T-10.3,Major,none,Verified queue skip and training and finalization resume with synthetic execution.,resolved
+G1-A06,2026-12-21,T-09.3 and T-18.3,Blocker,all,Verify CUDA interruption and resumption and Drive persistence during P2.15.,open
+G2-A01,2026-12-21,Verified cache reuse test,Major,none,Validation consumes the active provenance receipt and the test gate retains independent hashing.,resolved
+G2-A02,2026-12-21,Legacy junction detection test,Major,none,Use symlink and mount-point reparse tag checks without a Path.is_junction dependency.,resolved
+G2-A03,2026-12-21,Protocol review,Major,none,Set repeat-test artifact retention before Phase 5. No actual test invocation was performed.,open
+G2-A04,2026-12-21,Protocol review,Major,none,Documented manual inspection of protocol and queue locks after a hard interruption. No automatic lock breaking.,resolved
+G3-AMP,2026-12-21,T-07.8 and T-10.7,Major,all,Verify real CUDA AMP and scaler behavior during authorized Colab acceptance.,open
+G3-C6,2026-12-21,T-10.10,Minor,none,Clean batch-32 restart and attempt isolation are implemented and exercised by failure injection. Actual VRAM recovery and committed batch-64 disposition remain pending.,open
+G3-A01,2026-12-23,G3-R1 readiness tests,Major,none,Approved CUDA queue and strict offline V1 construction exercised locally through injected runtime. Actual production acceptance requires M1 disposition and explicit authorization.,resolved
+G3-A02,2026-12-23,G3-R1 CUDA restore tests,Major,none,CUDA state validation and restore control flow verified locally. Hardware equivalence remains open under G1-A06 and T-09.3.,resolved
+G3-A03,2026-12-23,G3-R1 C6 failure injection,Major,none,Verified isolated restart and stop conditions locally. Hardware recovery and committed progress disposition are tracked under G3-C6.,resolved
+G3-A04,2026-12-23,G3-R1 source boundaries,Major,none,Verified covered-source mutation rejection at preflight training evaluation and finalization boundaries.,resolved
+G3-A05,2026-12-23,G3-R1 dataset provenance tests,Major,none,Original manifest schema and derived provenance checks verified with synthetic records. Owner source licence and citation evidence remains open under M0-LICENCE.,resolved

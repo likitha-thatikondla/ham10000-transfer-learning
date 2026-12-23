@@ -1,0 +1,1 @@
+{"architecture":"resnet50","weights":{"enum":"ResNet50_Weights.IMAGENET1K_V1","filename":"resnet50-0676ba61.pth","sha256":"0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"},"feature_dim":2048,"pft_modules":["layer4"]}

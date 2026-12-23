@@ -1,0 +1,1 @@
+{"architecture":"densenet121","weights":{"enum":"DenseNet121_Weights.IMAGENET1K_V1","filename":"densenet121-a639ec97.pth","sha256":"a639ec97d7c33b07ae66f0b5fb7d0192f95a3b11b7576c66c0126c2a727c4395"},"feature_dim":1024,"pft_modules":["features.denseblock4","features.norm5"]}

@@ -1,0 +1,1 @@
+{"experiment":"P2.9","kind":"synthetic","seed":42,"epochs":2,"preprocess":{"resolution":32},"train":{"batch_size":8,"amp":"off","channels_last":false},"loader":{"workers":0,"pin_memory":false,"persistent_workers":false},"bootstrap":{"resamples":12}}

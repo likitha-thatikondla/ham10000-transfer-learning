@@ -1,0 +1,1 @@
+{"strategy":"FE","epochs":15,"freeze":"head-only","bn":"frozen-eval-trainable-train"}

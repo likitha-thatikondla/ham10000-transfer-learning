@@ -1,0 +1,1 @@
+{"strategy":"PFT","epochs":25,"freeze":"pft-modules-and-head","bn":"frozen-eval-trainable-train"}

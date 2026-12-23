@@ -18,9 +18,16 @@ env/
 # ==========================================
 # Dataset and Generated Data
 # ==========================================
-data/
+/data/
 cache/
 weights_cache/
+/raw/
+*.npy
+*.npz
+*.jpg
+*.jpeg
+.pytest-tmp*/
+.pytest_tmp*/
 
 # ==========================================
 # Training Outputs and Checkpoints
